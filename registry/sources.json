@@ -1,0 +1,102 @@
+{
+  "schema": "specialist.source-registry.v1",
+  "stream": "BITCOIN-ENGINEERING",
+  "as_of": "2026-12-05",
+  "sources": [
+    {
+      "name": "Bitcoin Core",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "kind": "upstream contribution",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "BIP-141",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "kind": "weight rules",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "BIP-360",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+      "kind": "draft; recheck status",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "SHRINCS",
+      "url": "https://blog.blockstream.com/shrincspl-us-challenge",
+      "kind": "research challenge; verify rules",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Galaxy",
+      "url": "https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative",
+      "kind": "aggregate $5m program cap; intake unconfirmed",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "OpenSats",
+      "url": "https://opensats.org/apply",
+      "kind": "grant",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Brink",
+      "url": "https://brink.dev/programs",
+      "kind": "grant; window unconfirmed",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Maelstrom",
+      "url": "https://maelstrom.fund/bitcoin-grant-program/",
+      "kind": "grant; window unconfirmed",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    },
+    {
+      "name": "Core PR review",
+      "url": "https://bitcoincore.org/en/meetings/",
+      "kind": "community",
+      "as_of": "2026-12-05",
+      "status": "research_reference_recheck_before_action",
+      "received_usd": null
+    }
+  ],
+  "commercial": {
+    "buyer": "Bitcoin infrastructure, wallet and Lightning teams; open-source research funders",
+    "offer_hypothesis": "Paid Bitcoin integration and test engineering; independent review, research contributions and grants as separate routes.",
+    "status": "unqualified",
+    "collected_usd": null
+  },
+  "workstreams": [
+    {
+      "id": "W01",
+      "objective": "Pin and build Bitcoin Core; reproduce one current PR on regtest with negative cases and exact revision.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W02",
+      "objective": "Run the official SHRINCS baseline checker and record proof and toolchain; no unverified submission.",
+      "status": "proposed_not_dispatched"
+    },
+    {
+      "id": "W03",
+      "objective": "Publish reproducible review with maintainer feedback; prepare a bounded grant or paid integration proposal.",
+      "status": "proposed_not_dispatched"
+    }
+  ]
+}
