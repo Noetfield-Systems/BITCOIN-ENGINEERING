@@ -1,0 +1,62 @@
+name: Bitcoin Core native regtest evidence
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/native-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download versioned Bitcoin Core and verify published checksum
+        run: |
+          mkdir -p /tmp/core && cd /tmp/core
+          base=https://bitcoincore.org/bin/bitcoin-core-30.2
+          curl -fsSLO --retry 2 "$base/bitcoin-30.2-x86_64-linux-gnu.tar.gz"
+          curl -fsSLO --retry 2 "$base/SHA256SUMS"
+          grep ' bitcoin-30.2-x86_64-linux-gnu.tar.gz$' SHA256SUMS | sha256sum -c -
+          tar xzf bitcoin-30.2-x86_64-linux-gnu.tar.gz
+          echo /tmp/core/bitcoin-30.2/bin >> "$GITHUB_PATH"
+      - name: Execute isolated wallet and weight checks
+        run: |
+          mkdir -p /tmp/bitcoin-lab
+          bitcoind -regtest -datadir=/tmp/bitcoin-lab -daemonwait -listen=0 -dnsseed=0 -discover=0 -fallbackfee=0.0002
+          trap 'bitcoin-cli -regtest -datadir=/tmp/bitcoin-lab stop >/dev/null || true' EXIT
+          python - <<'PY'
+          import json, subprocess, pathlib
+          from engine import analyze
+          def cli(*args):
+              out=subprocess.check_output(["bitcoin-cli","-regtest","-datadir=/tmp/bitcoin-lab",*args],text=True).strip()
+              try: return json.loads(out)
+              except ValueError: return out
+          cli("createwallet","lab")
+          address=cli("-rpcwallet=lab","getnewaddress")
+          cli("generatetoaddress","101",address)
+          target=cli("-rpcwallet=lab","getnewaddress")
+          tx=cli("-rpcwallet=lab","sendtoaddress",target,"0.1")
+          details=cli("-rpcwallet=lab","gettransaction",tx)
+          decoded=cli("decoderawtransaction",details["hex"])
+          stripped=(decoded["weight"]-decoded["size"])//3
+          result=analyze({"stripped_bytes":stripped,"total_bytes":decoded["size"],"fee_sats":0})
+          assert result["weight_units"]==decoded["weight"] and result["virtual_bytes"]==decoded["vsize"]
+          cli("generatetoaddress","1",address)
+          assert cli("-rpcwallet=lab","gettransaction",tx)["confirmations"]>=1
+          pathlib.Path("native-receipt.json").write_text(json.dumps({"mode":"Bitcoin Core regtest","version":cli("getnetworkinfo")["subversion"],"txid":tx,"core_size":decoded["size"],"core_weight":decoded["weight"],"core_vsize":decoded["vsize"],"local_comparison":result,"limitations":"stripped size derived from Core weight; arithmetic consistency, not independent serialization or consensus change"},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-qualification-receipt
+          path: |
+            native-receipt.*
+            upstream-download.sha256
+            upstream-image.json
