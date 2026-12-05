@@ -1,0 +1,25 @@
+{
+  "fee_rate_sats_per_vbyte": 5,
+  "baseline": [
+    {
+      "id": "a",
+      "stripped_bytes": 100,
+      "total_bytes": 180,
+      "payment_outputs": 1
+    },
+    {
+      "id": "b",
+      "stripped_bytes": 100,
+      "total_bytes": 180,
+      "payment_outputs": 1
+    }
+  ],
+  "candidate": [
+    {
+      "id": "c",
+      "stripped_bytes": 160,
+      "total_bytes": 240,
+      "payment_outputs": 2
+    }
+  ]
+}
