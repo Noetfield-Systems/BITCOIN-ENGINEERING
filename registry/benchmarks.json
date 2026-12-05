@@ -1,0 +1,40 @@
+{
+  "schema": "specialist.benchmark.v2",
+  "as_of": "2026-12-05",
+  "references": [
+    {
+      "name": "Bitcoin Core developer notes",
+      "url": "https://github.com/bitcoin/bitcoin/blob/master/doc/developer-notes.md",
+      "capability": "Regtest functional tests",
+      "measured_parity": null
+    },
+    {
+      "name": "Bitcoin Optech",
+      "url": "https://bitcoinops.org/en/topics/",
+      "capability": "Wallet and protocol development",
+      "measured_parity": null
+    },
+    {
+      "name": "BIP141",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+      "capability": "Weight accounting",
+      "measured_parity": null
+    },
+    {
+      "name": "Lightning BOLTs",
+      "url": "https://github.com/lightning/bolts",
+      "capability": "Protocol interoperability",
+      "measured_parity": null
+    },
+    {
+      "name": "OpenSats",
+      "url": "https://opensats.org/apply",
+      "capability": "Funded public-good route",
+      "measured_parity": null
+    }
+  ],
+  "acceptance_metrics": "Exact virtual bytes, fee difference under identical feerate, number of transactions and outputs, regtest reproducibility and independently checked upstream feedback.",
+  "icp": "Bitcoin wallet, custody and payment engineering leads with transaction-cost or PSBT integration backlog; Lightning teams with channel/payment test work; open-source maintainers seeking funded peer review.",
+  "offer_hypothesis": "Paid wallet or transaction-engineering milestone; separate grant-funded protocol research. Proposed fixed-scope engineering from US$2,490; not an accepted quote.",
+  "upstream_acceptance": "not_run"
+}
