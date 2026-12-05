@@ -1,0 +1,14 @@
+{
+  "schema": "specialist.evidence.v2",
+  "as_of": "2026-12-05",
+  "native": {
+    "title": "Bitcoin Core 30.2 native regtest",
+    "scope": "Created wallet, mined regtest blocks, confirmed a local transaction and compared weight arithmetic.",
+    "source_sha": "d75668d654cf6e0a283f4ced2231ab8776d38218",
+    "run_id": "47510858776",
+    "run_url": "https://github.com/Noetfield-Systems/BITCOIN-ENGINEERING/actions/runs/47510858776",
+    "conclusion": "success",
+    "production_qualified": false
+  },
+  "limitations": "Bounded local qualification; competitor parity, public deployment, customer acceptance and revenue not established."
+}
